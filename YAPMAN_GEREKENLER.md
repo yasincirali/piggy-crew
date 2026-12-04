@@ -56,3 +56,6 @@ atlanır ve yeşil biter. Sıra:
 - Uygulama ikonu: Tortu'nun kabuğu (çini) + ateş; illüstratör teslimatıyla.
 - Yasal: Kids için gizlilik metni (veri cihazda, üçüncü taraf yok) — `legal/`
   düzeni sandık'taki gibi kurulacak, metin yazılacak.
+
+## HeyGen MCP girişi (2026-12-04)
+- Bu repoda Claude Code açıkken `/mcp` → heygen → giriş yap (OAuth, token yerelde kalır). Yalnız avatar/ses işi için gerekir; HeyGen'e gerçek kullanıcı verisi gönderilmez.
