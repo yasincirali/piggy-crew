@@ -23,6 +23,31 @@ sandık `CLAUDE.md` ile aynıdır; burada yalnız farklar ve bu repoya özgü ka
   (hafta içi 08:00–18:30 TR push/PR/merge yok) bu repoda da geçerli.
 - Doğrulama: `flutter gen-l10n && flutter analyze && flutter test`.
 
+## Video ve görsel üretimi (yasin 2026-12-04: "tüm mobil uygulamalar için görsel ve video")
+
+Araçlar sandık ile aynı kurulumdur. Skill'lerin kendi paleti/teması **alınmaz**: videoda ve
+görselde Harçlıklarım'ın kendi kimliği (Kumbara Takımı karakterleri, tema token'ları) geçer; skill'lerden yalnız hareket (motion) kuralları alınır.
+
+| İş | Skill / araç |
+|---|---|
+| Genel video, mağaza önizlemesi, özellik duyurusu, Reel/Short | `remotion-motion-graphics` (Remotion) |
+| Anlatımlı launch videosu | `brag` → Hyperframes (`hyperframes`, `hyperframes-cli`, `media-use`, `slideshow` …) |
+| Avatar / yapay ses | `heygen` MCP (`.mcp.json`, OAuth: yasin `/mcp` → heygen → giriş) |
+| Poster / statik görsel kompozisyon | `canvas-design` |
+| Reklam metni ve varyasyonları | `ad-creative` |
+
+- **ffmpeg:** PATH'te yok. Hyperframes tam sürüm ffmpeg ister; Remotion'un compositor ffmpeg'i
+  kısıtlı build'dir, yetmez. Video klasöründeki `ffmpeg-static`'i render komutunda PATH'e ekle:
+  `export PATH="$(dirname "$(node -p "require('ffmpeg-static')")"):$PATH"`.
+- Remotion ve ffmpeg-static uygulamanın bağımlılıklarına **eklenmez**; yalnız video klasöründe durur.
+- **⚠️ HeyGen'e gönderilen her şey dışarı çıkar.** Gerçek kullanıcı verisi, hesap ekranı, ham kayıt
+  gönderme; demo verisiyle çalış.
+- Seslendirme: Kokoro'da Türkçe yok. Gerekirse sandikapp `store_listing/preview_video/scripts/seslendir_ema.py` (EMA Lightning, yerel GPU) bu repoya uyarlanır; henüz kurulmadı.
+- Hyperframes skill'leri `heygen-com/hyperframes` deposundan (Apache 2.0) `.claude/skills/` altına
+  kopyalandı (2026-12-04, commit ca03407); güncellemek için aynı klasörleri yeniden kopyala.
+  `brag`, `canvas-design`, `ad-creative`, `remotion-motion-graphics` sandikapp'te; bulut kurulum
+  betiği hepsini her thread'de `~/.claude/skills`'e koyar.
+
 ## Skill ve MCP (sandık ile aynı set, yasin 2026-10-14)
 
 `.claude/skills/` sandikapp'ten kopyadır (yönlendirme tablosu sandık `CLAUDE.md`'de;
